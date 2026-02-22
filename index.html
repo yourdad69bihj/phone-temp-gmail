@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VULCAN MOBILE</title>
+    <style>
+        :root { --bg: #0b0c10; --panel: #1f2833; --neon: #00f2ea; --purple: #7a00ff; --text: #fff; }
+        
+        body { 
+            margin: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif;
+            display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden;
+        }
+
+        /* VPN Map Section (Proton Style) */
+        .map-section {
+            height: 40vh; background: #161b22; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            background-image: url('https://i.imgur.com/your-map-image.png'); /* You can use the map image here */
+            background-size: cover; border-bottom: 2px solid #333;
+        }
+
+        .status-overlay {
+            position: absolute; top: 20px; background: rgba(0,0,0,0.8);
+            padding: 10px 20px; border-radius: 25px; font-size: 12px;
+            color: var(--neon); border: 1px solid var(--neon); font-weight: bold;
+        }
+
+        .pulse-node {
+            width: 18px; height: 18px; background: var(--neon); border-radius: 50%;
+            box-shadow: 0 0 20px var(--neon); animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+
+        /* Controls Area */
+        .content { padding: 20px; flex: 1; }
+        .box { background: var(--panel); border-radius: 20px; padding: 20px; margin-bottom: 20px; border: 1px solid #333; }
+        
+        .input-box { background: #000; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 2px solid #333; }
+        input, select { background: none; border: none; color: var(--neon); width: 100%; text-align: center; font-size: 16px; outline: none; }
+
+        button { 
+            width: 100%; padding: 16px; border: none; border-radius: 12px; 
+            font-weight: bold; text-transform: uppercase; cursor: pointer; transition: 0.2s;
+        }
+        .btn-connect { background: #7a00ff; color: #fff; font-size: 18px; box-shadow: 0 4px 15px rgba(122, 0, 255, 0.4); }
+        .btn-sec { background: transparent; border: 2px solid var(--neon); color: var(--neon); margin-top: 10px; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="map-section">
+        <div class="status-overlay" id="vpn-status">DISCONNECTED</div>
+        <div class="pulse-node" id="node"></div>
+    </div>
+
+    <div class="content">
+        <div class="box">
+            <select id="location">
+                <option value="us">🇺🇸 UNITED STATES</option>
+                <option value="nl">🇳🇱 NETHERLANDS</option>
+                <option value="jp">🇯🇵 JAPAN</option>
+            </select>
+            <button class="btn-connect" id="vpn-btn" style="margin-top: 15px;">Connect</button>
+        </div>
+
+        <div class="box">
+            <div class="input-box"><input type="text" id="mail-addr" readonly value="SYNCING VULCAN..."></div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-sec" id="change-btn">Change</button>
+                <button class="btn-sec" id="copy-btn">Copy</button>
+            </div>
+            <button class="btn-sec" id="save-btn" style="border-color: var(--purple); color: var(--purple); margin-top:15px;">Save Session</button>
+        </div>
+
+        <div id="session-list"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
